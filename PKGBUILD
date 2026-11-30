@@ -56,6 +56,11 @@ pkgver() {
         sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
+prepare() {
+    # OpenAL Soft 1.25+ removed legacy AL/efx-creative.h
+    sed -i '/#include <AL\/efx-creative\.h>/d' "$_pkgbase/Sources/Audio/ALFuncs.h"
+}
+
 build() {
     export CFLAGS="${CFLAGS/-march=x86-64/-march=x86-64-v3}"
     export CXXFLAGS="${CXXFLAGS/-march=x86-64/-march=x86-64-v3}"
